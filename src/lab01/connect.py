@@ -1,0 +1,24 @@
+import psycopg2
+from config import load_config
+
+def connect(config):
+    """ Connect to the PostgreSQL database server """
+    try:
+        # connecting to the PostgreSQL server
+        with psycopg2.connect(**config) as conn:
+            conn = psycopg2.connect(
+            host="localhost",
+            database="tiki",
+            user="hiphip_tiki",
+            password="1101",
+            port="5432"
+)
+            print('Connected to the PostgreSQL server.')
+            return conn
+    except (psycopg2.DatabaseError, Exception) as error:
+        print(error)
+
+
+if __name__ == '__main__':
+    config = load_config()
+    connect(config)
